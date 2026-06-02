@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sticker Tracker — School Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">THE<span class="accent">/</span>STACK</div>
+  <div class="tagline">School Edition</div>
+
+  <div class="nav-section">
+    <div class="nav-label">Start Here</div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About Kelvin</a>
+    <a href="tracker.html" class="nav-link active">Sticker Tracker</a>
+    <a href="notes.html" class="nav-link">My Notes</a>
+    <a href="planner.html" class="nav-link">Study Planner</a>
+    <a href="tips.html" class="nav-link">Study Tips</a>
+    <a href="the-stack.html" class="nav-link">The Stack</a>
+    <a href="comparison.html" class="nav-link">Which to Use When</a>
+    <a href="written-essays.html" class="nav-link">Writing Essays</a>
+    <a href="for-grownups.html" class="nav-link">For Grown-Ups</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Methods</div>
+    <a href="test-first.html" class="nav-link"><span class="num">1</span>Test First</a>
+    <a href="test-yourself.html" class="nav-link"><span class="num">2</span>Test Yourself</a>
+    <a href="space-it-out.html" class="nav-link"><span class="num">3</span>Space It Out</a>
+    <a href="teach-a-teddy.html" class="nav-link"><span class="num">4</span>Teach a Teddy</a>
+    <a href="memory-tricks.html" class="nav-link"><span class="num">5</span>Memory Tricks</a>
+    <a href="reading-that-sticks.html" class="nav-link"><span class="num">6</span>Reading That Sticks</a>
+    <a href="notes-that-work.html" class="nav-link"><span class="num">7</span>Notes That Work</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Bonus</div>
+    <a href="split-page-notes.html" class="nav-link">Split-Page Notes</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Track your sessions · Earn stickers · Build your streak</div>
+    <h1>Sticker <span class="highlight">Tracker</span></h1>
+    <p class="lead">Log your study sessions. Watch your streak grow. Earn stickers and badges. <strong>Everything saves to your browser automatically</strong> — no login, no account, no internet needed after this loads.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">SESSIONS</div>
+      <div class="stat-value" id="stat-sessions">0</div>
+      <div class="stat-meta" id="stat-last">Last: —</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">STREAK</div>
+      <div class="stat-value" id="stat-streak">0</div>
+      <div class="stat-meta" id="stat-streak-meta">days in a row</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">FLASHCARDS</div>
+      <div class="stat-value" id="stat-cards">0</div>
+      <div class="stat-meta">total made</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">STICKERS</div>
+      <div class="stat-value" id="stat-stickers">0</div>
+      <div class="stat-meta" id="stat-stickers-meta">of 10 earned</div>
+    </div>
+  </div>
+
+  <div id="achievement-banner" class="achievement-banner" style="display: none;"></div>
+
+  <div style="margin-bottom: 24px;">
+    <button class="btn btn-success" onclick="exportData()">💾 Save My Stickers</button>
+    <button class="btn btn-secondary" onclick="document.getElementById('import-input').click()">📂 Load Backup</button>
+    <input type="file" id="import-input" accept=".json" style="display: none;" onchange="importData(event)">
+    <button class="btn btn-danger" onclick="clearAllData()">🗑️ Start Over</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('new', this)">/ New Session</button>
+    <button class="tab" onclick="switchTab('history', this)">/ History</button>
+    <button class="tab" onclick="switchTab('badges', this)">/ Sticker Wall</button>
+    <button class="tab" onclick="switchTab('how', this)">/ How To Use</button>
+  </div>
+
+  <!-- === NEW SESSION TAB === -->
+  <div id="tab-new" class="tab-content active">
+    <h2>Log a study session</h2>
+    <p>Fill this in when you finish studying. Every session earns you stickers!</p>
+
+    <form id="session-form" onsubmit="saveSession(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="s-date">Date</label>
+          <input type="date" id="s-date" required>
+        </div>
+        <div class="form-group">
+          <label for="s-subject">Subject</label>
+          <input type="text" id="s-subject" placeholder="e.g. Maths, English, Science" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s-method">Which method did you use?</label>
+        <select id="s-method" required>
+          <option value="">Choose one...</option>
+          <option>Test First</option>
+          <option>Test Yourself</option>
+          <option>Space It Out (Anki)</option>
+          <option>Teach a Teddy</option>
+          <option>Memory Tricks</option>
+          <option>Reading That Sticks</option>
+          <option>Notes That Work</option>
+          <option>Split-Page Notes</option>
+          <option>Writing Essays</option>
+          <option>Mix of methods</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="s-goal">What's your goal for today? 🎯</label>
+        <input type="text" id="s-goal" placeholder="e.g. Learn 10 French words / Understand the water cycle">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="s-minutes">How long? (minutes)</label>
+          <input type="number" id="s-minutes" placeholder="e.g. 20" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="s-cards">Flashcards made today</label>
+          <input type="number" id="s-cards" placeholder="e.g. 5" min="0" value="0">
+        </div>
+      </div>
+
+      <div class="sticker blue" style="margin: 16px 0;">
+        <div class="sticker-label">📝 Test First score</div>
+        <p style="margin-bottom: 12px; font-size: 15px;">Did you do a quiz BEFORE you studied? Pop your score here. It's totally fine to get loads wrong — that's the whole point!</p>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="s-pre-correct">How many did you get right?</label>
+            <input type="number" id="s-pre-correct" placeholder="e.g. 3" min="0">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="s-pre-total">Out of how many?</label>
+            <input type="number" id="s-pre-total" placeholder="e.g. 10" min="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s-feeling">How did it feel?</label>
+        <select id="s-feeling" required>
+          <option value="">Choose one...</option>
+          <option value="great">🎉 Great — I really got it</option>
+          <option value="okay">👍 Okay — making progress</option>
+          <option value="tough">💪 Tough — but I kept going</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="s-went-well">What went well? 🌟</label>
+          <textarea id="s-went-well" placeholder="e.g. I remembered all the planets!"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="s-improve">What could be better next time? 💪</label>
+          <textarea id="s-improve" placeholder="e.g. I want to try Teach a Teddy for the tricky bits"></textarea>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="s-notes">Anything else to remember? (optional)</label>
+        <textarea id="s-notes" placeholder="e.g. Got stuck on photosynthesis. Try Teach a Teddy tomorrow."></textarea>
+      </div>
+
+      <button type="submit" class="btn">⭐ Save Session</button>
+      <button type="button" class="btn btn-secondary" onclick="document.getElementById('session-form').reset()">Reset Form</button>
+    </form>
+  </div>
+
+  <!-- === HISTORY TAB === -->
+  <div id="tab-history" class="tab-content">
+    <h2>Your study history</h2>
+    <p>Every session you've logged. Click one to see the details.</p>
+    <div id="history-list">
+      <div class="empty-state">
+        <p>No sessions yet! Log your first one to start earning stickers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- === BADGES TAB === -->
+  <div id="tab-badges" class="tab-content">
+    <h2>Your sticker wall</h2>
+    <p>Earn stickers by hitting milestones. Each one unlocks when you do something new.</p>
+    <div class="badges-grid" id="badges-grid"></div>
+
+    <div class="sticker yellow">
+      <div class="sticker-label">⭐ How to earn them</div>
+      <ul>
+        <li><strong>First Step</strong> — log your first session</li>
+        <li><strong>Triple Threat</strong> — log 3 sessions</li>
+        <li><strong>Hot Streak</strong> — 3 days in a row</li>
+        <li><strong>Card Maker</strong> — make 10 flashcards</li>
+        <li><strong>Marathon</strong> — log 10 sessions</li>
+        <li><strong>Week Champion</strong> — 7 days in a row</li>
+        <li><strong>Variety Pack</strong> — try 5 different methods</li>
+        <li><strong>Mountain Climber</strong> — log 25 sessions</li>
+        <li><strong>Card Master</strong> — make 50 flashcards</li>
+        <li><strong>Legend</strong> — 30-day streak</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- === HOW TO TAB === -->
+  <div id="tab-how" class="tab-content">
+    <h2>How to use this tracker</h2>
+
+    <h3>Logging a session</h3>
+    <p>After each study session, come back here and click "New Session". Fill in what you did. Hit save. Your data lives in your browser — no signup needed.</p>
+
+    <h3>The streak counter</h3>
+    <p>Log a session on consecutive days and your streak grows. Miss a day and it resets to 1 next time you log. Don't worry — even if you break a streak, you'll start a new one.</p>
+
+    <h3>Earning stickers</h3>
+    <p>The Sticker Wall has 10 badges. Each one unlocks when you hit a milestone. You can see what's coming next on the badges page.</p>
+
+    <h3>Saving your data</h3>
+    <p>Your data saves to your browser automatically. If you want a backup (in case you clear your browser), click <strong>"Save My Stickers"</strong> to download a file. You can load it back later with <strong>"Load Backup"</strong>.</p>
+
+    <h3>Starting fresh</h3>
+    <p>Want to start over? Click <strong>"Start Over"</strong>. It'll ask if you're sure, then wipe everything.</p>
+
+    <div class="sticker pink">
+      <div class="sticker-label">⚠️ Important</div>
+      <p>Your stickers and history only live in this browser, on this device. If you switch computer, use a private/incognito window, or clear your browser data, your stickers will disappear.</p>
+      <p><strong>Tip:</strong> save a backup every few weeks so you don't lose your progress.</p>
+    </div>
+  </div>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// === STATE ===
+const STORAGE_KEY = 'thestack_kids_v1';
+
+const BADGES = [
+  { id: 'first',     icon: '🌱', name: 'First Step',       check: d => d.sessions.length >= 1 },
+  { id: 'triple',    icon: '🎯', name: 'Triple Threat',    check: d => d.sessions.length >= 3 },
+  { id: 'streak3',   icon: '🔥', name: 'Hot Streak',       check: d => calcStreak(d.sessions) >= 3 },
+  { id: 'cards10',   icon: '🃏', name: 'Card Maker',       check: d => totalCards(d.sessions) >= 10 },
+  { id: 'sessions10',icon: '🏃', name: 'Marathon',         check: d => d.sessions.length >= 10 },
+  { id: 'streak7',   icon: '🏆', name: 'Week Champion',    check: d => calcStreak(d.sessions) >= 7 },
+  { id: 'variety',   icon: '🎨', name: 'Variety Pack',     check: d => uniqueMethods(d.sessions) >= 5 },
+  { id: 'sessions25',icon: '⛰️', name: 'Mountain Climber', check: d => d.sessions.length >= 25 },
+  { id: 'cards50',   icon: '🎓', name: 'Card Master',      check: d => totalCards(d.sessions) >= 50 },
+  { id: 'streak30',  icon: '🌟', name: 'Legend',           check: d => calcStreak(d.sessions) >= 30 },
+];
+
+function getData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { sessions: [], badges: [], notes: [] };
+    const d = JSON.parse(raw);
+    if (!d.sessions) d.sessions = [];
+    if (!d.badges) d.badges = [];
+    if (!d.notes) d.notes = [];
+    return d;
+  } catch (e) {
+    return { sessions: [], badges: [], notes: [] };
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// === CALCULATIONS ===
+function calcStreak(sessions) {
+  if (!sessions.length) return 0;
+  const dates = [...new Set(sessions.map(s => s.date))].sort().reverse();
+  if (!dates.length) return 0;
+  let streak = 1;
+  const today = new Date().toISOString().split('T')[0];
+  const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+  if (dates[0] !== today && dates[0] !== yesterday) return 0;
+  for (let i = 1; i < dates.length; i++) {
+    const prev = new Date(dates[i - 1]);
+    const curr = new Date(dates[i]);
+    const diffDays = Math.round((prev - curr) / 86400000);
+    if (diffDays === 1) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function totalCards(sessions) {
+  return sessions.reduce((sum, s) => sum + (parseInt(s.cards) || 0), 0);
+}
+
+function uniqueMethods(sessions) {
+  return new Set(sessions.map(s => s.method)).size;
+}
+
+// === RENDER ===
+function render() {
+  const data = getData();
+
+  document.getElementById('stat-sessions').textContent = data.sessions.length;
+  document.getElementById('stat-streak').textContent = calcStreak(data.sessions);
+  document.getElementById('stat-cards').textContent = totalCards(data.sessions);
+
+  const earned = BADGES.filter(b => b.check(data)).length;
+  document.getElementById('stat-stickers').textContent = earned;
+  document.getElementById('stat-stickers-meta').textContent = `of ${BADGES.length} earned`;
+
+  if (data.sessions.length > 0) {
+    const last = data.sessions[data.sessions.length - 1];
+    document.getElementById('stat-last').textContent = `Last: ${last.date}`;
+  }
+
+  // History
+  const historyList = document.getElementById('history-list');
+  if (data.sessions.length === 0) {
+    historyList.innerHTML = '<div class="empty-state"><p>No sessions yet! Log your first one to start earning stickers.</p></div>';
+  } else {
+    historyList.innerHTML = data.sessions.slice().reverse().map((s, idx) => {
+      const realIdx = data.sessions.length - 1 - idx;
+      const feelingIcons = { great: '🎉', okay: '👍', tough: '💪' };
+      const preScore = (s.preCorrect !== undefined && s.preCorrect !== '' && s.preTotal) ? ` · Test First: ${escapeHTML(s.preCorrect)}/${escapeHTML(s.preTotal)}` : '';
+      const extras = [];
+      if (s.goal) extras.push(`🎯 Goal: ${escapeHTML(s.goal)}`);
+      if (s.wentWell) extras.push(`🌟 Went well: ${escapeHTML(s.wentWell)}`);
+      if (s.improve) extras.push(`💪 Next time: ${escapeHTML(s.improve)}`);
+      if (s.notes) extras.push(escapeHTML(s.notes));
+      return `
+        <div class="history-item">
+          <div>
+            <div class="h-title">${escapeHTML(s.subject)} · ${escapeHTML(s.method)}</div>
+            <div class="h-meta">${s.date} · ${s.minutes} mins · ${s.cards} cards${preScore} · ${feelingIcons[s.feeling] || ''}</div>
+            ${extras.length ? `<div style="margin-top:6px;font-family:var(--hand);font-size:16px;color:var(--ink-purple);line-height:1.5;">${extras.join('<br>')}</div>` : ''}
+          </div>
+          <div>
+            <button class="btn btn-danger" style="padding:6px 12px;font-size:14px;" onclick="deleteSession(${realIdx})">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Badges
+  const badgesGrid = document.getElementById('badges-grid');
+  badgesGrid.innerHTML = BADGES.map(b => {
+    const isEarned = b.check(data);
+    return `
+      <div class="badge ${isEarned ? 'earned' : ''}">
+        <div class="badge-icon">${b.icon}</div>
+        <div class="badge-name">${b.name}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function escapeHTML(s) {
+  if (!s) return '';
+  return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+// === ACTIONS ===
+function saveSession(e) {
+  e.preventDefault();
+  const data = getData();
+  const session = {
+    date: document.getElementById('s-date').value,
+    subject: document.getElementById('s-subject').value,
+    method: document.getElementById('s-method').value,
+    goal: document.getElementById('s-goal').value,
+    minutes: parseInt(document.getElementById('s-minutes').value) || 0,
+    cards: parseInt(document.getElementById('s-cards').value) || 0,
+    preCorrect: document.getElementById('s-pre-correct').value,
+    preTotal: document.getElementById('s-pre-total').value,
+    feeling: document.getElementById('s-feeling').value,
+    wentWell: document.getElementById('s-went-well').value,
+    improve: document.getElementById('s-improve').value,
+    notes: document.getElementById('s-notes').value,
+    timestamp: Date.now()
+  };
+
+  const prevEarned = BADGES.filter(b => b.check(data)).map(b => b.id);
+  data.sessions.push(session);
+  saveData(data);
+
+  const newEarned = BADGES.filter(b => b.check(data)).map(b => b.id);
+  const justEarned = newEarned.filter(id => !prevEarned.includes(id));
+
+  document.getElementById('session-form').reset();
+  setTodayDate();
+
+  if (justEarned.length > 0) {
+    const badge = BADGES.find(b => b.id === justEarned[0]);
+    showAchievement(`${badge.icon} New Sticker Unlocked: ${badge.name}!`);
+  } else {
+    showToast('⭐ Session saved!');
+  }
+
+  render();
+}
+
+function deleteSession(idx) {
+  if (!confirm('Delete this session?')) return;
+  const data = getData();
+  data.sessions.splice(idx, 1);
+  saveData(data);
+  render();
+  showToast('Session deleted');
+}
+
+function clearAllData() {
+  if (!confirm('Are you sure? This will delete ALL your sessions and stickers. This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  render();
+  showToast('🗑️ Everything cleared');
+}
+
+function exportData() {
+  const data = getData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `thestack-stickers-${new Date().toISOString().split('T')[0]}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('💾 Backup saved!');
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!imported.sessions || !Array.isArray(imported.sessions)) {
+        showToast('⚠️ That file doesn\'t look right');
+        return;
+      }
+      if (!confirm('Replace your current data with the backup?')) return;
+      saveData(imported);
+      render();
+      showToast('📂 Backup loaded!');
+    } catch (err) {
+      showToast('⚠️ Couldn\'t load that file');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+// === TABS ===
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+// === TOAST / ACHIEVEMENT ===
+let toastTimer;
+function showToast(message) {
+  const t = document.getElementById('toast');
+  t.textContent = message;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function showAchievement(message) {
+  const banner = document.getElementById('achievement-banner');
+  banner.textContent = message;
+  banner.style.display = 'block';
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => { banner.style.display = 'none'; }, 6000);
+}
+
+// === INIT ===
+function setTodayDate() {
+  document.getElementById('s-date').value = new Date().toISOString().split('T')[0];
+}
+
+setTodayDate();
+render();
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>

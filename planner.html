@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Planner — School Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.cal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:16px; flex-wrap:wrap; }
+.cal-title { font-family:var(--display); font-size:2rem; font-weight:700; color:var(--ink-black); }
+.cal-nav { display:flex; gap:8px; }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+.cal-dow { text-align:center; font-family:var(--display); font-size:0.9rem; font-weight:700; color:var(--ink-blue); padding:6px 0; }
+.cal-cell { min-height:84px; background:var(--bg-card); border:3px solid var(--ink-black); border-radius:12px; padding:8px; cursor:pointer; transition:all 0.12s ease; position:relative; overflow:hidden; box-shadow:2px 2px 0 var(--ink-black); }
+.cal-cell:hover { background:var(--sticker-yellow); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink-black); }
+.cal-cell.empty { background:transparent; border:none; box-shadow:none; cursor:default; }
+.cal-cell.today { border-color:var(--ink-blue); background:var(--sticker-blue); }
+.cal-date { font-family:var(--display); font-size:1rem; font-weight:700; color:var(--ink-black); }
+.cal-plan { font-size:0.7rem; line-height:1.25; color:var(--text-dim); margin-top:4px; max-height:34px; overflow:hidden; }
+.cal-dots { position:absolute; bottom:6px; right:8px; display:flex; gap:3px; }
+.cal-dot { width:10px; height:10px; border-radius:50%; border:1.5px solid var(--ink-black); }
+.cal-dot.plan { background:#facc15; }
+.cal-dot.done { background:#4ade80; }
+.cal-dot.session { background:#60a5fa; }
+.cal-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin:28px 0; }
+.cal-stat { background:var(--bg-card); border:3px solid var(--ink-black); border-radius:12px; padding:16px; box-shadow:3px 3px 0 var(--ink-black); }
+.cal-stat .n { font-family:var(--display); font-size:2.4rem; font-weight:700; color:var(--ink-red); line-height:1; }
+.cal-stat .l { font-size:0.85rem; color:var(--text-dim); margin-top:6px; }
+.cal-legend { display:flex; gap:18px; flex-wrap:wrap; margin:16px 0; font-size:0.9rem; color:var(--text-dim); font-weight:600; }
+.cal-legend span { display:inline-flex; align-items:center; gap:6px; }
+.cal-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
+.cal-modal-bg.open { display:flex; }
+.cal-modal { background:var(--bg-card); border:3px solid var(--ink-black); border-radius:16px; padding:24px; max-width:440px; width:100%; box-shadow:6px 6px 0 var(--ink-black); }
+.cal-modal h3 { font-family:var(--display); margin:0 0 16px; color:var(--ink-black); font-size:1.5rem; }
+.cal-modal .btn { margin-top:4px; }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">THE<span class="accent">/</span>STACK</div>
+  <div class="tagline">School Edition</div>
+
+  <div class="nav-section">
+    <div class="nav-label">Start Here</div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About Kelvin</a>
+    <a href="tracker.html" class="nav-link">Sticker Tracker</a>
+    <a href="notes.html" class="nav-link">My Notes</a>
+    <a href="planner.html" class="nav-link active">Study Planner</a>
+    <a href="tips.html" class="nav-link">Study Tips</a>
+    <a href="the-stack.html" class="nav-link">The Stack</a>
+    <a href="comparison.html" class="nav-link">Which to Use When</a>
+    <a href="written-essays.html" class="nav-link">Writing Essays</a>
+    <a href="for-grownups.html" class="nav-link">For Grown-Ups</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Methods</div>
+    <a href="test-first.html" class="nav-link"><span class="num">1</span>Test First</a>
+    <a href="test-yourself.html" class="nav-link"><span class="num">2</span>Test Yourself</a>
+    <a href="space-it-out.html" class="nav-link"><span class="num">3</span>Space It Out</a>
+    <a href="teach-a-teddy.html" class="nav-link"><span class="num">4</span>Teach a Teddy</a>
+    <a href="memory-tricks.html" class="nav-link"><span class="num">5</span>Memory Tricks</a>
+    <a href="reading-that-sticks.html" class="nav-link"><span class="num">6</span>Reading That Sticks</a>
+    <a href="notes-that-work.html" class="nav-link"><span class="num">7</span>Notes That Work</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Bonus</div>
+    <a href="split-page-notes.html" class="nav-link">Split-Page Notes</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Plan your month · See what you did</div>
+    <h1>Study <span class="highlight">Planner</span>.</h1>
+    <p class="lead">Plan what you'll study each day, then tick it off when it's done! Flip back to past months to see all the studying you did. Days where you logged a session in the tracker get a blue dot automatically. <strong>It all saves and goes in your backup.</strong></p>
+  </div>
+
+  <div class="cal-head">
+    <div class="cal-title" id="cal-title">Month Year</div>
+    <div class="cal-nav">
+      <button class="btn btn-secondary" id="cal-prev">&larr; Back</button>
+      <button class="btn" id="cal-today">Today</button>
+      <button class="btn btn-secondary" id="cal-next">Next &rarr;</button>
+    </div>
+  </div>
+
+  <div class="cal-legend">
+    <span><span class="cal-dot plan"></span> Planned 📒</span>
+    <span><span class="cal-dot done"></span> Done! ✅</span>
+    <span><span class="cal-dot session"></span> Logged a session 📘</span>
+  </div>
+
+  <div class="cal-grid" id="cal-dow-row"></div>
+  <div class="cal-grid" id="cal-grid" style="margin-top:6px;"></div>
+
+  <div class="cal-summary" id="cal-summary"></div>
+
+</main>
+
+<div class="cal-modal-bg" id="cal-modal-bg">
+  <div class="cal-modal">
+    <h3 id="cal-modal-date">Plan for ...</h3>
+    <div class="form-group">
+      <label for="cal-plan-input">What will you study? ✏️</label>
+      <textarea id="cal-plan-input" rows="3" placeholder="e.g. 10 French flashcards, read 1 chapter"></textarea>
+    </div>
+    <div class="checkbox-row" style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <input type="checkbox" id="cal-done-input" style="width:22px;height:22px;">
+      <label for="cal-done-input" style="margin:0;">I did it! ✅</label>
+    </div>
+    <div id="cal-session-note" style="font-size:0.9rem;color:var(--ink-blue);margin-bottom:14px;display:none;font-weight:600;"></div>
+    <button class="btn" id="cal-save">⭐ Save</button>
+    <button class="btn btn-secondary" id="cal-clear">Clear day</button>
+    <button class="btn btn-secondary" id="cal-cancel">Cancel</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+let viewYear, viewMonth, selectedKey = null;
+
+function dateKey(y, m, d) { return y + '-' + String(m+1).padStart(2,'0') + '-' + String(d).padStart(2,'0'); }
+function sessionsOnDay(key) { const d = window.StackData.get(); return (d.sessions || []).filter(s => s.date === key).length; }
+function renderDow() { document.getElementById('cal-dow-row').innerHTML = DOW.map(d => '<div class="cal-dow">'+d+'</div>').join(''); }
+
+function renderCalendar() {
+  const data = window.StackData.get();
+  const planner = data.planner || {};
+  document.getElementById('cal-title').textContent = MONTHS[viewMonth] + ' ' + viewYear;
+  const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth+1, 0).getDate();
+  const todayKey = (function(){ const t=new Date(); return dateKey(t.getFullYear(),t.getMonth(),t.getDate()); })();
+
+  let html='';
+  for (let i=0;i<firstDay;i++) html += '<div class="cal-cell empty"></div>';
+  let plannedCount=0, doneCount=0, sessionDays=0;
+  for (let d=1; d<=daysInMonth; d++) {
+    const key = dateKey(viewYear, viewMonth, d);
+    const entry = planner[key] || {};
+    const sess = sessionsOnDay(key);
+    const hasPlan = !!(entry.plan && entry.plan.trim());
+    const isDone = !!entry.done;
+    if (hasPlan) plannedCount++;
+    if (isDone) doneCount++;
+    if (sess>0) sessionDays++;
+    let cls='cal-cell';
+    if (key===todayKey) cls+=' today';
+    let dots='';
+    if (hasPlan) dots += '<span class="cal-dot plan"></span>';
+    if (isDone) dots += '<span class="cal-dot done"></span>';
+    if (sess>0) dots += '<span class="cal-dot session"></span>';
+    html += '<div class="'+cls+'" onclick="openDay(\''+key+'\')">' +
+      '<div class="cal-date">'+d+'</div>' +
+      (hasPlan ? '<div class="cal-plan">'+escapeHTML(entry.plan)+'</div>' : '') +
+      '<div class="cal-dots">'+dots+'</div></div>';
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+  document.getElementById('cal-summary').innerHTML =
+    '<div class="cal-stat"><div class="n">'+plannedCount+'</div><div class="l">days planned 📒</div></div>' +
+    '<div class="cal-stat"><div class="n">'+doneCount+'</div><div class="l">days done ✅</div></div>' +
+    '<div class="cal-stat"><div class="n">'+sessionDays+'</div><div class="l">days you studied 📘</div></div>';
+}
+
+function openDay(key) {
+  selectedKey = key;
+  const data = window.StackData.get();
+  const entry = (data.planner || {})[key] || {};
+  const parts = key.split('-');
+  const dObj = new Date(parts[0], parts[1]-1, parts[2]);
+  document.getElementById('cal-modal-date').textContent = 'Plan for ' + dObj.getDate() + ' ' + MONTHS[dObj.getMonth()];
+  document.getElementById('cal-plan-input').value = entry.plan || '';
+  document.getElementById('cal-done-input').checked = !!entry.done;
+  const sess = sessionsOnDay(key);
+  const note = document.getElementById('cal-session-note');
+  if (sess>0) { note.style.display='block'; note.textContent = '📘 You logged ' + sess + ' session' + (sess>1?'s':'') + ' this day. Nice work!'; }
+  else { note.style.display='none'; }
+  document.getElementById('cal-modal-bg').classList.add('open');
+}
+function closeModal(){ document.getElementById('cal-modal-bg').classList.remove('open'); selectedKey=null; }
+function saveDay(){
+  if (!selectedKey) return;
+  const data = window.StackData.get();
+  if (!data.planner) data.planner = {};
+  const plan = document.getElementById('cal-plan-input').value.trim();
+  const done = document.getElementById('cal-done-input').checked;
+  if (!plan && !done) { delete data.planner[selectedKey]; }
+  else { data.planner[selectedKey] = { plan:plan, done:done, updated:Date.now() }; }
+  window.StackData.save(data);
+  if (window.StackData.toast) window.StackData.toast('Saved! 🎉');
+  closeModal(); renderCalendar();
+}
+function clearDay(){
+  if (!selectedKey) return;
+  const data = window.StackData.get();
+  if (data.planner && data.planner[selectedKey]) { delete data.planner[selectedKey]; window.StackData.save(data); }
+  closeModal(); renderCalendar();
+}
+function escapeHTML(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+document.getElementById('cal-prev').addEventListener('click', function(){ viewMonth--; if(viewMonth<0){viewMonth=11;viewYear--;} renderCalendar(); });
+document.getElementById('cal-next').addEventListener('click', function(){ viewMonth++; if(viewMonth>11){viewMonth=0;viewYear++;} renderCalendar(); });
+document.getElementById('cal-today').addEventListener('click', function(){ const t=new Date(); viewYear=t.getFullYear(); viewMonth=t.getMonth(); renderCalendar(); });
+document.getElementById('cal-save').addEventListener('click', saveDay);
+document.getElementById('cal-clear').addEventListener('click', clearDay);
+document.getElementById('cal-cancel').addEventListener('click', closeModal);
+document.getElementById('cal-modal-bg').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+
+(function init(){ const t=new Date(); viewYear=t.getFullYear(); viewMonth=t.getMonth(); renderDow(); renderCalendar(); })();
+</script>
+
+</body>
+</html>

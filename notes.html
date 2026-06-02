@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Notes — The Stack School Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tmpl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.tmpl-card { background: var(--bg-card); border: 3px solid var(--ink-black); border-radius: 14px; padding: 18px; cursor: pointer; transition: all 0.15s ease; box-shadow: 4px 4px 0 var(--ink-black); }
+.tmpl-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink-black); background: var(--sticker-yellow); }
+.tmpl-card h3 { margin: 0 0 6px; font-size: 20px; color: var(--ink-black); }
+.tmpl-card p { margin: 0; font-size: 14px; color: var(--text-dim); }
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.split-cornell { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+.note-editor { display: none; }
+.note-editor.active { display: block; }
+.col-label { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--ink-blue); margin-bottom: 6px; }
+.chart-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.sq3r-section { border: 3px solid var(--ink-black); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--bg-card); box-shadow: 3px 3px 0 var(--ink-black); }
+.saved-note { background: var(--bg-card); border: 3px solid var(--ink-black); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; box-shadow: 4px 4px 0 var(--ink-black); }
+.saved-note .sn-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.saved-note .sn-title { font-family: var(--display); font-weight: 700; font-size: 18px; color: var(--ink-black); }
+.saved-note .sn-meta { font-family: var(--hand); font-size: 16px; color: var(--ink-blue); }
+.saved-note .sn-tag { display: inline-block; background: var(--sticker-orange); color: var(--ink-black); font-family: var(--display); font-size: 13px; padding: 2px 10px; border-radius: 10px; margin-right: 8px; }
+@media (max-width: 700px){ .split-2, .split-cornell { grid-template-columns: 1fr; } .chart-row { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">THE<span class="accent">/</span>STACK</div>
+  <div class="tagline">School Edition</div>
+  <div class="nav-section">
+    <div class="nav-label">Start Here</div>
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About Kelvin</a>
+    <a href="tracker.html" class="nav-link">Sticker Tracker</a>
+    <a href="notes.html" class="nav-link active">My Notes</a>
+    <a href="planner.html" class="nav-link">Study Planner</a>
+    <a href="tips.html" class="nav-link">Study Tips</a>
+    <a href="the-stack.html" class="nav-link">The Stack</a>
+    <a href="comparison.html" class="nav-link">Which to Use When</a>
+    <a href="written-essays.html" class="nav-link">Writing Essays</a>
+    <a href="for-grownups.html" class="nav-link">For Grown-Ups</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Methods</div>
+    <a href="test-first.html" class="nav-link"><span class="num">1</span>Test First</a>
+    <a href="test-yourself.html" class="nav-link"><span class="num">2</span>Test Yourself</a>
+    <a href="space-it-out.html" class="nav-link"><span class="num">3</span>Space It Out</a>
+    <a href="teach-a-teddy.html" class="nav-link"><span class="num">4</span>Teach a Teddy</a>
+    <a href="memory-tricks.html" class="nav-link"><span class="num">5</span>Memory Tricks</a>
+    <a href="reading-that-sticks.html" class="nav-link"><span class="num">6</span>Reading That Sticks</a>
+    <a href="notes-that-work.html" class="nav-link"><span class="num">7</span>Notes That Work</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Bonus</div>
+    <a href="split-page-notes.html" class="nav-link">Split-Page Notes</a>
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="page-header">
+    <div class="eyebrow">Fill in · Save · Come back to it</div>
+    <h1>My <span class="highlight">Notes</span></h1>
+    <p class="lead">Pick a note style, fill it in, and save it. Your notes stay safe on this device and go into your backup. Pick a style below to start, or look at your saved notes further down.</p>
+  </div>
+
+  <div id="picker">
+    <h2>Start a new note</h2>
+    <div class="tmpl-grid">
+      <div class="tmpl-card" onclick="openEditor('capture-create')"><h3>Split-Page Notes</h3><p>Two columns — facts on the left, your own thoughts on the right.</p></div>
+      <div class="tmpl-card" onclick="openEditor('cornell')"><h3>Cornell Notes</h3><p>Questions, your notes, and a quick summary at the bottom.</p></div>
+      <div class="tmpl-card" onclick="openEditor('outline')"><h3>Outline</h3><p>Big ideas with smaller points underneath, all lined up neatly.</p></div>
+      <div class="tmpl-card" onclick="openEditor('mindmap')"><h3>Mind Map</h3><p>One big idea in the middle with branches coming off it.</p></div>
+      <div class="tmpl-card" onclick="openEditor('charting')"><h3>Charting</h3><p>A table for comparing things side by side.</p></div>
+      <div class="tmpl-card" onclick="openEditor('sq3r')"><h3>Reading Notes</h3><p>A question and answer for each part of what you read.</p></div>
+      <div class="tmpl-card" onclick="openEditor('essay')"><h3>Essay Helper</h3><p>Plan your essay with the 5 Ws and the Why-Why-Why trick.</p></div>
+    </div>
+  </div>
+
+  <div id="editor" class="note-editor">
+    <h2><span id="editor-title">New Note</span></h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="n-subject">Subject</label>
+        <input type="text" id="n-subject" placeholder="e.g. Science, History, French">
+      </div>
+      <div class="form-group">
+        <label for="n-title">What's this note about?</label>
+        <input type="text" id="n-title" placeholder="e.g. The water cycle">
+      </div>
+    </div>
+
+    <div class="tmpl-body" data-tmpl="capture-create" style="display:none;">
+      <div class="split-2">
+        <div><div class="col-label">✏️ Capture (the facts)</div><textarea id="cc-capture" rows="10" placeholder="Write down the facts and important bits here..."></textarea></div>
+        <div><div class="col-label">💭 Create (your thoughts)</div><textarea id="cc-create" rows="10" placeholder="Questions, things that surprised you, your own ideas..."></textarea></div>
+      </div>
+    </div>
+
+    <div class="tmpl-body" data-tmpl="cornell" style="display:none;">
+      <div class="split-cornell">
+        <div><div class="col-label">❓ Questions</div><textarea id="cor-cue" rows="10" placeholder="Questions about your notes (fill these in after)..."></textarea></div>
+        <div><div class="col-label">📝 My notes</div><textarea id="cor-notes" rows="10" placeholder="Your notes from the lesson..."></textarea></div>
+      </div>
+      <div class="form-group"><div class="col-label">⭐ Summary</div><textarea id="cor-summary" rows="3" placeholder="Sum it all up in one or two sentences..."></textarea></div>
+    </div>
+
+    <div class="tmpl-body" data-tmpl="outline" style="display:none;">
+      <div class="col-label">Outline</div>
+      <textarea id="out-body" rows="12" placeholder="Big idea&#10;  Smaller point&#10;    Detail&#10;    Detail&#10;  Smaller point&#10;Big idea..."></textarea>
+    </div>
+
+    <div class="tmpl-body" data-tmpl="mindmap" style="display:none;">
+      <div class="form-group"><div class="col-label">🎯 Big idea (the middle)</div><input type="text" id="mm-central" placeholder="The main idea goes here"></div>
+      <div class="col-label">🌿 Branches (one per line — add spaces to make sub-branches)</div>
+      <textarea id="mm-branches" rows="10" placeholder="Branch 1&#10;  smaller bit&#10;  smaller bit&#10;Branch 2&#10;  smaller bit..."></textarea>
+    </div>
+
+    <div class="tmpl-body" data-tmpl="charting" style="display:none;">
+      <div class="col-label">Column titles</div>
+      <div class="chart-row">
+        <input type="text" id="ch-h1" placeholder="Title 1">
+        <input type="text" id="ch-h2" placeholder="Title 2">
+        <input type="text" id="ch-h3" placeholder="Title 3">
+        <input type="text" id="ch-h4" placeholder="Title 4">
+      </div>
+      <div class="col-label">Rows</div>
+      <div id="chart-rows"></div>
+      <button class="btn btn-secondary" type="button" onclick="addChartRow()">+ Add a row</button>
+    </div>
+
+    <div class="tmpl-body" data-tmpl="sq3r" style="display:none;">
+      <div class="col-label">Each part of your reading (question + what you remembered)</div>
+      <div id="sq3r-sections"></div>
+      <button class="btn btn-secondary" type="button" onclick="addSq3rSection()">+ Add a part</button>
+    </div>
+
+    <!-- Essay Helper -->
+    <div class="tmpl-body" data-tmpl="essay" style="display:none;">
+      <div class="form-group">
+        <div class="col-label">What's the essay question? ✏️</div>
+        <input type="text" id="es-question" placeholder="e.g. Why does Stanley dig holes in the book Holes?">
+      </div>
+      <div class="col-label">The 5 Ws and 1 H — fill these in to get loads of ideas! 🔍</div>
+      <div class="essay-5w">
+        <div class="form-group"><label for="es-who">Who? 👤</label><textarea id="es-who" rows="2" placeholder="People or characters"></textarea></div>
+        <div class="form-group"><label for="es-what">What? 📦</label><textarea id="es-what" rows="2" placeholder="What happened, or the main idea"></textarea></div>
+        <div class="form-group"><label for="es-where">Where? 📍</label><textarea id="es-where" rows="2" placeholder="The place or setting"></textarea></div>
+        <div class="form-group"><label for="es-when">When? ⏰</label><textarea id="es-when" rows="2" placeholder="The time or date"></textarea></div>
+        <div class="form-group"><label for="es-whyw">Why? 🤔</label><textarea id="es-whyw" rows="2" placeholder="The reasons"></textarea></div>
+        <div class="form-group"><label for="es-how">How? ⚙️</label><textarea id="es-how" rows="2" placeholder="How it happened"></textarea></div>
+      </div>
+      <div class="col-label" style="margin-top:16px;">Why-Why-Why — start with your main point, then keep asking "why?" to dig deeper! 🕳️</div>
+      <div class="form-group"><textarea id="es-why1" rows="2" placeholder="1 — My main point is..."></textarea></div>
+      <div class="form-group"><textarea id="es-why2" rows="2" placeholder="2 — Why? Because..."></textarea></div>
+      <div class="form-group"><textarea id="es-why3" rows="2" placeholder="3 — But why is THAT true?"></textarea></div>
+      <div class="form-group"><textarea id="es-why4" rows="2" placeholder="4 — Keep digging... why?"></textarea></div>
+      <div class="form-group"><textarea id="es-why5" rows="2" placeholder="5 — The really clever bit your teacher will love"></textarea></div>
+      <div class="form-group">
+        <div class="col-label">Now write your answer! 🌟</div>
+        <textarea id="es-answer" rows="10" placeholder="Write your essay here using all your planning above..."></textarea>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button class="btn" onclick="saveNote()">⭐ Save note</button>
+      <button class="btn btn-secondary" onclick="cancelEditor()">Cancel</button>
+    </div>
+  </div>
+
+  <div id="saved-wrap">
+    <h2>My saved notes</h2>
+    <div class="form-group" style="max-width:280px;">
+      <label for="filter-subject">Show subject</label>
+      <select id="filter-subject" onchange="renderSaved()"><option value="">All subjects</option></select>
+    </div>
+    <div id="saved-list"></div>
+  </div>
+
+</main>
+
+<script src="app.js"></script>
+<script>
+const TEMPLATE_NAMES = {
+  'capture-create': 'Split-Page Notes',
+  'cornell': 'Cornell Notes',
+  'outline': 'Outline',
+  'mindmap': 'Mind Map',
+  'charting': 'Charting',
+  'sq3r': 'Reading Notes',
+  'essay': 'Essay Helper'
+};
+let currentTemplate = null;
+let editingId = null;
+
+function openEditor(tmpl, existing) {
+  currentTemplate = tmpl;
+  editingId = existing ? existing.id : null;
+  document.getElementById('picker').style.display = 'none';
+  document.getElementById('saved-wrap').style.display = 'none';
+  document.getElementById('editor').classList.add('active');
+  document.getElementById('editor-title').textContent = (existing ? 'Edit: ' : 'New ') + TEMPLATE_NAMES[tmpl];
+  document.querySelectorAll('.tmpl-body').forEach(b => b.style.display = 'none');
+  document.querySelector('.tmpl-body[data-tmpl="' + tmpl + '"]').style.display = 'block';
+  document.getElementById('n-subject').value = existing ? existing.subject : '';
+  document.getElementById('n-title').value = existing ? existing.title : '';
+  resetTemplateFields();
+  if (tmpl === 'charting') initChart(existing);
+  if (tmpl === 'sq3r') initSq3r(existing);
+  if (existing) loadIntoFields(existing);
+  window.scrollTo(0,0);
+}
+
+function resetTemplateFields() {
+  ['cc-capture','cc-create','cor-cue','cor-notes','cor-summary','out-body','mm-central','mm-branches','ch-h1','ch-h2','ch-h3','ch-h4'].forEach(id => { const el = document.getElementById(id); if (el) el.value=''; });
+  document.getElementById('chart-rows').innerHTML='';
+  document.getElementById('sq3r-sections').innerHTML='';
+  ['es-question','es-who','es-what','es-where','es-when','es-whyw','es-how','es-why1','es-why2','es-why3','es-why4','es-why5','es-answer'].forEach(id => { const el = document.getElementById(id); if (el) el.value=''; });
+}
+
+function loadIntoFields(n) {
+  const c = n.content || {};
+  if (n.template === 'capture-create') { document.getElementById('cc-capture').value=c.capture||''; document.getElementById('cc-create').value=c.create||''; }
+  if (n.template === 'cornell') { document.getElementById('cor-cue').value=c.cue||''; document.getElementById('cor-notes').value=c.notes||''; document.getElementById('cor-summary').value=c.summary||''; }
+  if (n.template === 'outline') { document.getElementById('out-body').value=c.body||''; }
+  if (n.template === 'mindmap') { document.getElementById('mm-central').value=c.central||''; document.getElementById('mm-branches').value=c.branches||''; }
+  if (n.template === 'essay') { ['question','who','what','where','when','whyw','how','why1','why2','why3','why4','why5','answer'].forEach(function(k){ var el=document.getElementById('es-'+k); if(el) el.value=c[k]||''; }); }
+}
+
+function addChartRow(vals) {
+  const row = document.createElement('div'); row.className='chart-row';
+  for (let i=0;i<4;i++){ const inp=document.createElement('input'); inp.type='text'; inp.className='ch-cell'; if (vals&&vals[i]) inp.value=vals[i]; row.appendChild(inp); }
+  document.getElementById('chart-rows').appendChild(row);
+}
+function initChart(existing){
+  if (existing && existing.content){
+    const c=existing.content;
+    document.getElementById('ch-h1').value=(c.headings&&c.headings[0])||'';
+    document.getElementById('ch-h2').value=(c.headings&&c.headings[1])||'';
+    document.getElementById('ch-h3').value=(c.headings&&c.headings[2])||'';
+    document.getElementById('ch-h4').value=(c.headings&&c.headings[3])||'';
+    (c.rows||[]).forEach(r=>addChartRow(r));
+    if(!(c.rows||[]).length) addChartRow();
+  } else { addChartRow(); addChartRow(); }
+}
+function addSq3rSection(q,a){
+  const wrap=document.createElement('div'); wrap.className='sq3r-section';
+  wrap.innerHTML='<div class="col-label">Question</div><input type="text" class="sq-q" placeholder="Turn the heading into a question..."><div class="col-label" style="margin-top:8px;">What I remembered</div><textarea class="sq-a" rows="3" placeholder="Answer from your memory, then check..."></textarea>';
+  document.getElementById('sq3r-sections').appendChild(wrap);
+  if(q) wrap.querySelector('.sq-q').value=q;
+  if(a) wrap.querySelector('.sq-a').value=a;
+}
+function initSq3r(existing){
+  if (existing && existing.content && existing.content.sections){ existing.content.sections.forEach(s=>addSq3rSection(s.q,s.a)); }
+  else { addSq3rSection(); addSq3rSection(); }
+}
+
+function collectContent(tmpl){
+  if (tmpl==='capture-create') return { capture:val('cc-capture'), create:val('cc-create') };
+  if (tmpl==='cornell') return { cue:val('cor-cue'), notes:val('cor-notes'), summary:val('cor-summary') };
+  if (tmpl==='outline') return { body:val('out-body') };
+  if (tmpl==='mindmap') return { central:val('mm-central'), branches:val('mm-branches') };
+  if (tmpl==='charting'){ const headings=['ch-h1','ch-h2','ch-h3','ch-h4'].map(id=>val(id)); const rows=[...document.querySelectorAll('#chart-rows .chart-row')].map(r=>[...r.querySelectorAll('.ch-cell')].map(c=>c.value)); return {headings,rows}; }
+  if (tmpl==='sq3r'){ const sections=[...document.querySelectorAll('#sq3r-sections .sq3r-section')].map(s=>({q:s.querySelector('.sq-q').value,a:s.querySelector('.sq-a').value})); return {sections}; }
+  if (tmpl==='essay'){ const out={}; ['question','who','what','where','when','whyw','how','why1','why2','why3','why4','why5','answer'].forEach(function(k){ out[k]=val('es-'+k); }); return out; }
+  return {};
+}
+function val(id){ return document.getElementById(id).value; }
+
+function saveNote(){
+  const subject=document.getElementById('n-subject').value.trim()||'My Notes';
+  const title=document.getElementById('n-title').value.trim()||(TEMPLATE_NAMES[currentTemplate]+' note');
+  const data=window.StackData.get();
+  const note={ id:editingId||('n'+Date.now()), template:currentTemplate, subject:subject, title:title, content:collectContent(currentTemplate), date:new Date().toISOString().split('T')[0], timestamp:Date.now() };
+  if (editingId){ const idx=data.notes.findIndex(n=>n.id===editingId); if(idx>-1) data.notes[idx]=note; else data.notes.push(note); }
+  else data.notes.push(note);
+  window.StackData.save(data);
+  window.StackData.toast('Note saved! ⭐');
+  window.StackData.refresh();
+  cancelEditor();
+}
+function cancelEditor(){
+  document.getElementById('editor').classList.remove('active');
+  document.getElementById('picker').style.display='block';
+  document.getElementById('saved-wrap').style.display='block';
+  currentTemplate=null; editingId=null; renderSaved();
+}
+function deleteNote(id){
+  if(!confirm('Delete this note?')) return;
+  const data=window.StackData.get();
+  data.notes=data.notes.filter(n=>n.id!==id);
+  window.StackData.save(data); window.StackData.refresh(); renderSaved();
+  window.StackData.toast('Note deleted');
+}
+function editNote(id){ const data=window.StackData.get(); const note=data.notes.find(n=>n.id===id); if(note) openEditor(note.template, note); }
+
+function renderSaved(){
+  const data=window.StackData.get(); const notes=data.notes||[];
+  const filter=document.getElementById('filter-subject'); const current=filter.value;
+  const subjects=[...new Set(notes.map(n=>n.subject))].sort();
+  filter.innerHTML='<option value="">All subjects</option>'+subjects.map(s=>'<option value="'+escapeHTML(s)+'">'+escapeHTML(s)+'</option>').join('');
+  filter.value=current;
+  const filtered=current?notes.filter(n=>n.subject===current):notes;
+  const list=document.getElementById('saved-list');
+  if(!filtered.length){ list.innerHTML='<div class="empty-state"><p>No notes yet! Pick a note style above to make your first one.</p></div>'; return; }
+  const bySubject={};
+  filtered.slice().sort((a,b)=>b.timestamp-a.timestamp).forEach(n=>{ (bySubject[n.subject]=bySubject[n.subject]||[]).push(n); });
+  let html='';
+  Object.keys(bySubject).sort().forEach(subj=>{
+    html+='<h3>'+escapeHTML(subj)+'</h3>';
+    bySubject[subj].forEach(n=>{
+      html+='<div class="saved-note"><div class="sn-top"><div>'+
+        '<span class="sn-tag">'+escapeHTML(TEMPLATE_NAMES[n.template]||n.template)+'</span>'+
+        '<span class="sn-title">'+escapeHTML(n.title)+'</span>'+
+        '<div class="sn-meta">'+n.date+'</div></div>'+
+        '<div><button class="btn btn-secondary" style="padding:6px 12px;font-size:14px;" onclick="editNote(\''+n.id+'\')">Open</button> '+
+        '<button class="btn btn-danger" style="padding:6px 12px;font-size:14px;" onclick="deleteNote(\''+n.id+'\')">Delete</button></div>'+
+        '</div></div>';
+    });
+  });
+  list.innerHTML=html;
+}
+function escapeHTML(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+(function(){
+  const params=new URLSearchParams(location.search);
+  const t=params.get('t');
+  if(t && TEMPLATE_NAMES[t]) openEditor(t);
+  renderSaved();
+})();
+</script>
+
+</body>
+</html>
